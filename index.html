@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Espace : La Terre et ses mouvements (P5-P6)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Thème Spatial Pédagogique chaleureux, contrasté et lisible (10-12 ans) */
+        :root {
+            --space-dark: #0f172a;
+            --space-indigo: #1e1b4b;
+            --earth-blue: #0284c7;
+            --sun-amber: #f59e0b;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f4f8;
+            background-image: 
+                radial-gradient(#cbd5e1 1.5px, transparent 1.5px),
+                radial-gradient(#e2e8f0 1.5px, #f0f4f8 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Effets boutons 3D tactiles pour ordinateur et tablette */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.2);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 5px 0 #0369a1;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+        }
+        .btn-primary:active:not(:disabled) {
+            box-shadow: 0 2px 0 #0369a1;
+        }
+
+        .btn-sun {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 5px 0 #92400e;
+        }
+        .btn-sun:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+        }
+        .btn-sun:active:not(:disabled) {
+            box-shadow: 0 2px 0 #92400e;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 5px 0 #166534;
+        }
+        .btn-emerald:hover:not(:disabled) {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+        }
+        .btn-emerald:active:not(:disabled) {
+            box-shadow: 0 2px 0 #166534;
+        }
+
+        .btn-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
+        .btn-card:hover:not(:disabled) {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+
+        .btn-memo {
+            background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 4px 0 #3730a3;
+        }
+        .btn-memo:hover:not(:disabled) {
+            background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%);
+        }
+        .btn-memo:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3730a3;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: slowSpin 30s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Emplacements texte à trous */
+        .blank-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 110px;
+            padding: 2px 10px;
+            margin: 2px 4px;
+            border-bottom: 3px dashed #0284c7;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            vertical-align: baseline;
+        }
+        .blank-slot:hover {
+            background-color: #bae6fd;
+        }
+        .blank-slot.filled {
+            border-bottom-style: solid;
+            background-color: #0284c7;
+            color: #ffffff;
+            border-color: #0369a1;
+        }
+        .blank-slot.correct {
+            background-color: #16a34a !important;
+            border-color: #14532d !important;
+            color: #ffffff !important;
+        }
+        .blank-slot.wrong {
+            background-color: #dc2626 !important;
+            border-color: #7f1d1d !important;
+            color: #ffffff !important;
+        }
+
+        /* Scrollbar propre */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- ==========================================
+         BARRE DE NAVIGATION SUPÉRIEURE FIXE
+         ========================================== -->
+    <header class="w-full bg-slate-900 text-white shadow-lg border-b-4 border-sky-500 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Logo & Titre -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="confirmReturnHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-inner shrink-0 border border-sky-300/40">
+                    <!-- Icône SVG Terre + Orbite -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="7" fill="#0ea5e9" fill-opacity="0.35"/>
+                        <path d="M9 10c1-1 2.5-.5 3 1s2 1.5 3 .5" stroke-linecap="round"/>
+                        <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)" stroke="#fbbf24" stroke-width="1.8"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-bold tracking-wide text-white leading-tight">Mission Espace</h1>
+                    <p class="text-[11px] sm:text-xs text-sky-300 hidden sm:block">La Terre et ses mouvements • Éveil P5-P6</p>
+                </div>
+            </div>
+
+            <!-- Badge joueur en cours de jeu -->
+            <div id="header-player-badge" class="hidden items-center gap-2 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="header-player-name" class="text-xs sm:text-sm font-bold text-white truncate max-w-[110px] sm:max-w-[160px]">Élève</span>
+                <span id="header-player-class" class="text-[11px] bg-sky-600 text-white px-2 py-0.5 rounded-full font-extrabold">P5</span>
+            </div>
+
+            <!-- Boutons d'actions permanents (Mémo + Espace Enseignant) -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openRevisionModal()" class="btn-memo text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition">
+                    <span>🧠</span>
+                    <span class="hidden md:inline">Carte mentale / Mémo</span>
+                    <span class="md:hidden">Mémo</span>
+                    <span id="header-memo-counter" class="hidden bg-white/25 text-white px-1.5 py-0.2 rounded-full text-xs font-extrabold">0</span>
+                </button>
+
+                <button type="button" onclick="openTeacherModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-600 transition cursor-pointer">
+                    <span>👩‍🏫</span>
+                    <span class="hidden sm:inline">Espace Enseignant</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CONTENU PRINCIPAL
+         ========================================== -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-4xl">
+
+            <!-- ==========================================
+                 1. ÉCRAN D'ACCUEIL & IDENTIFICATION ÉLÈVE
+                 ========================================== -->
+            <section id="screen-welcome" class="bg-white rounded-3xl shadow-xl border-2 border-slate-200 overflow-hidden animate-pop">
+                <!-- Bannière spatiale illustrée -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-sky-900 p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-block bg-sky-500/30 border border-sky-300/40 text-sky-200 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                            Éveil Scientifique & Géographique • P5-P6
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold mb-2 leading-tight">
+                            La Terre et ses mouvements !
+                        </h2>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Explore la forme de la Terre, le secret du <strong>jour et de la nuit</strong> (rotation) et le mystère des <strong>4 saisons</strong> (révolution) à travers 15 défis spatiaux.
+                        </p>
+                    </div>
+
+                    <!-- Illustration SVG Soleil + Terre en orbite -->
+                    <svg class="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 pointer-events-none" viewBox="0 0 180 180">
+                        <circle cx="90" cy="90" r="72" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.5"/>
+                        <circle cx="90" cy="90" r="28" fill="#fbbf24"/>
+                        <circle cx="90" cy="90" r="36" fill="#fbbf24" opacity="0.25"/>
+                        <g class="spin-slow">
+                            <circle cx="162" cy="90" r="12" fill="#0284c7"/>
+                            <path d="M156 88c3-2 6 0 8 2s4 1 5-1" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <circle cx="145" cy="76" r="3.5" fill="#e2e8f0"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Formulaire d'identification -->
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-7 space-y-5">
+                            <div>
+                                <label for="student-name" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                                    Entre ton prénom (et l'initiale de ton nom) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="student-name" maxlength="30" placeholder="Ex : Camille D. ou Noah" 
+                                    class="w-full px-4 py-3.5 text-lg font-bold rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/20 outline-none transition bg-slate-50 focus:bg-white"
+                                    onkeydown="if(event.key === 'Enter') startGame()">
+                                <p id="name-error" class="hidden text-red-600 text-sm font-bold mt-1.5 flex items-center gap-1">
+                                    <span>⚠️</span> Tu dois d'abord écrire ton prénom pour lancer la mission !
+                                </p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                                    Choisis ta classe
+                                </label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" onclick="selectClass('P5')" id="btn-class-P5"
+                                        class="class-btn py-3 px-4 rounded-xl font-bold border-2 border-sky-500 bg-sky-50 text-sky-900 transition cursor-pointer">
+                                        5e Primaire (P5)
+                                    </button>
+                                    <button type="button" onclick="selectClass('P6')" id="btn-class-P6"
+                                        class="class-btn py-3 px-4 rounded-xl font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-sky-300 transition cursor-pointer">
+                                        6e Primaire (P6)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-1">
+                                <button type="button" onclick="startGame()" class="w-full btn-3d btn-primary text-white font-title text-xl py-4 px-6 rounded-2xl flex items-center justify-center gap-3 cursor-pointer">
+                                    <span>Démarrer la mission (15 défis)</span>
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+
+                                <button type="button" onclick="openRevisionModal()" class="w-full btn-3d btn-memo text-white font-title text-base sm:text-lg py-3 px-5 rounded-2xl flex items-center justify-center gap-2.5 cursor-pointer">
+                                    <span class="text-xl">🧠</span>
+                                    <span>Carte mentale / Mémo (Réviser avant de jouer)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Encadré repères clés -->
+                        <div class="md:col-span-5 bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 space-y-3">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span>🛰️</span> Les 2 mouvements clés :
+                            </h3>
+                            <div class="bg-white p-3.5 rounded-xl border-l-4 border-amber-500 shadow-xs">
+                                <div class="flex items-center justify-between text-xs font-extrabold text-amber-700 mb-1">
+                                    <span>1. LA ROTATION</span>
+                                    <span class="bg-amber-100 px-2 py-0.5 rounded-full">24 h (1 jour)</span>
+                                </div>
+                                <p class="text-xs text-slate-600">La Terre tourne <strong>sur elle-même</strong> ➔ alternance du <strong>jour</strong> et de la <strong>nuit</strong>.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border-l-4 border-emerald-600 shadow-xs">
+                                <div class="flex items-center justify-between text-xs font-extrabold text-emerald-700 mb-1">
+                                    <span>2. LA RÉVOLUTION</span>
+                                    <span class="bg-emerald-100 px-2 py-0.5 rounded-full">365 j 6h (1 an)</span>
+                                </div>
+                                <p class="text-xs text-slate-600">La Terre tourne <strong>autour du Soleil</strong> (axe incliné) ➔ alternance des <strong>4 saisons</strong>.</p>
+                            </div>
+                            <p class="text-[11px] text-slate-500 text-center pt-1">
+                                Besoin d'un coup de pouce pendant le jeu ? Clique sur <strong>🧠 Mémo</strong> en haut !
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 2. ÉCRAN DE JEU (15 DÉFIS VARIÉS)
+                 ========================================== -->
+            <section id="screen-game" class="hidden space-y-4 animate-pop">
+                <!-- Barre de progression & Score -->
+                <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="w-full sm:w-2/3">
+                        <div class="flex justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+                            <span id="question-counter">Défi 1 sur 15</span>
+                            <span id="question-category" class="text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Représentations de la Terre</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                            <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-600 rounded-full transition-all duration-500" style="width: 6.66%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 self-end sm:self-center">
+                        <div class="bg-amber-50 border-2 border-amber-200 px-4 py-1.5 rounded-xl flex items-center gap-2">
+                            <span class="text-lg">⭐</span>
+                            <div>
+                                <span class="text-[11px] text-slate-500 font-bold block leading-none">Score</span>
+                                <span id="live-score" class="text-lg font-extrabold text-amber-700 leading-tight">0 / 15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte principale du défi -->
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-slate-200 p-5 sm:p-8">
+                    <!-- En-tête du défi -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="question-type-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700">
+                            Choix Multiple
+                        </span>
+
+                        <button type="button" onclick="openRevisionModal()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl flex items-center gap-2 cursor-pointer transition">
+                            <span>🧠</span>
+                            <span>Ouvrir la Carte mentale / Mémo</span>
+                            <span id="game-memo-badge" class="bg-indigo-600 text-white px-2 py-0.5 rounded-full text-xs font-extrabold">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Énoncé -->
+                    <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-800 mb-5 leading-snug">
+                        Chargement du défi...
+                    </h2>
+
+                    <!-- Zone d'illustration SVG pédagogique dynamique -->
+                    <div id="question-visual" class="hidden mb-6 p-4 bg-slate-900 rounded-2xl border-2 border-slate-700 flex flex-col items-center justify-center text-white shadow-inner">
+                    </div>
+
+                    <!-- Conteneur des réponses / interactions -->
+                    <div id="answers-container">
+                        <!-- Injecté dynamiquement -->
+                    </div>
+
+                    <!-- Feedback pédagogique immédiat -->
+                    <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border-2 animate-pop">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="text-2xl shrink-0 mt-0.5">✅</div>
+                            <div class="flex-grow">
+                                <h3 id="feedback-title" class="font-bold text-lg mb-1">Bravo !</h3>
+                                <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end">
+                            <button id="btn-next" type="button" onclick="nextQuestion()" class="btn-3d btn-primary text-white font-title text-lg px-6 py-3 rounded-xl flex items-center gap-2 cursor-pointer">
+                                <span>Défi suivant</span>
+                                <span>➔</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 3. BILAN DE FIN DE PARTIE POUR L'ÉLÈVE
+                 ========================================== -->
+            <section id="screen-end" class="hidden bg-white rounded-3xl shadow-xl border-2 border-slate-200 overflow-hidden animate-pop">
+                <div class="bg-gradient-to-r from-indigo-900 via-sky-800 to-teal-800 p-6 sm:p-8 text-white text-center">
+                    <div id="end-badge-icon" class="w-20 h-20 mx-auto bg-white/15 backdrop-blur-xs rounded-full flex items-center justify-center text-4xl mb-3 shadow-lg border-2 border-white/30">
+                        🚀
+                    </div>
+                    <span id="end-badge-title" class="inline-block bg-amber-400 text-slate-900 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+                        Astronome Confirmé
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-1">
+                        Mission accomplie, <span id="end-student-name" class="underline decoration-amber-400">Élève</span> !
+                    </h2>
+                    <p class="text-sky-100 text-sm sm:text-base">
+                        Tes résultats ont été enregistrés dans le tableau de bord de l'enseignant(e).
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Indicateurs de performance -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Score</span>
+                            <div id="end-score-fraction" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">12 / 15</div>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                            <span class="text-xs font-bold text-sky-700 uppercase">Réussite</span>
+                            <div id="end-score-percent" class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-1">80 %</div>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                            <span class="text-xs font-bold text-emerald-700 uppercase">Note / 20</span>
+                            <div id="end-score-twenty" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">16 / 20</div>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200">
+                            <span class="text-xs font-bold text-indigo-700 uppercase">Mémo utilisé</span>
+                            <div id="end-memo-count" class="text-xl sm:text-2xl font-extrabold text-indigo-800 mt-1.5">0 fois</div>
+                        </div>
+                    </div>
+
+                    <!-- Message personnalisé -->
+                    <div id="end-encouragement" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-sm sm:text-base font-semibold text-center">
+                    </div>
+
+                    <!-- Récapitulatif des réponses -->
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-3 flex items-center gap-2">
+                            <span>📋</span> Bilan détaillé de tes 15 défis :
+                        </h3>
+                        <div id="end-review-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-2">
+                        </div>
+                    </div>
+
+                    <!-- Boutons de fin -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button type="button" onclick="replaySameStudent()" class="flex-1 btn-3d btn-card text-slate-700 font-title text-lg py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🔄</span>
+                            <span>Rejouer (même élève)</span>
+                        </button>
+                        <button type="button" onclick="nextStudent()" class="flex-1 btn-3d btn-emerald text-white font-title text-lg py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>👤</span>
+                            <span>Élève suivant</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 4. ESPACE ENSEIGNANT (TABLEAU DE BORD)
+                 ========================================== -->
+            <section id="screen-teacher" class="hidden bg-white rounded-3xl shadow-xl border-2 border-slate-300 overflow-hidden animate-pop">
+                <div class="bg-slate-900 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Espace Enseignant</span>
+                            <span class="text-xs text-slate-400">Sauvegarde locale automatique</span>
+                        </div>
+                        <h2 class="text-2xl font-bold mt-1">Suivi des résultats — La Terre et ses mouvements</h2>
+                    </div>
+                    <button type="button" onclick="closeTeacherDashboard()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm border border-slate-600 transition self-start sm:self-center cursor-pointer">
+                        ← Retour au jeu
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Statistiques globales de la classe -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <p class="text-xs font-bold text-slate-500">Élèves évalués</p>
+                            <p id="stat-count" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                            <p class="text-xs font-bold text-sky-800">Moyenne / 20</p>
+                            <p id="stat-avg" class="text-2xl font-extrabold text-sky-700 mt-1">- / 20</p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                            <p class="text-xs font-bold text-emerald-800">Taux de réussite</p>
+                            <p id="stat-success-rate" class="text-2xl font-extrabold text-emerald-700 mt-1">- %</p>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200">
+                            <p class="text-xs font-bold text-indigo-800">Consultations Mémo (moy.)</p>
+                            <p id="stat-memo-avg" class="text-2xl font-extrabold text-indigo-700 mt-1">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Barre d'outils (Filtre, Export CSV, Réinitialisation) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <label for="filter-class" class="text-xs font-extrabold text-slate-600">Classe :</label>
+                            <select id="filter-class" onchange="renderTeacherTable()" class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 outline-none focus:border-sky-500">
+                                <option value="ALL">Toutes (P5 & P6)</option>
+                                <option value="P5">5e Primaire (P5)</option>
+                                <option value="P6">6e Primaire (P6)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportResultsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-xs cursor-pointer">
+                                <span>📥</span> Exporter en CSV (Excel)
+                            </button>
+                            <button type="button" onclick="askResetConfirmation()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+                                <span>🗑️</span> Réinitialiser les résultats
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation de suppression (sans window.confirm) -->
+                    <div id="reset-confirm-box" class="hidden bg-red-50 border-2 border-red-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <p class="text-sm font-bold text-red-900">
+                            ⚠️ Confirmez-vous la suppression définitive de tous les résultats enregistrés ?
+                        </p>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="cancelReset()" class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-slate-100 cursor-pointer">
+                                Annuler
+                            </button>
+                            <button type="button" onclick="confirmResetResults()" class="bg-red-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-700 cursor-pointer">
+                                Oui, réinitialiser
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des résultats -->
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3 px-4 font-extrabold">Prénom</th>
+                                    <th class="py-3 px-4 font-extrabold">Classe</th>
+                                    <th class="py-3 px-4 font-extrabold">Date / Heure</th>
+                                    <th class="py-3 px-4 font-extrabold">Score / 15</th>
+                                    <th class="py-3 px-4 font-extrabold">Note / 20</th>
+                                    <th class="py-3 px-4 font-extrabold">Utilisation Mémo</th>
+                                    <th class="py-3 px-4 font-extrabold text-right">Détail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-table-body" class="divide-y divide-slate-200 text-sm">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Panneau détail d'un élève -->
+                    <div id="student-detail-panel" class="hidden bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 id="detail-panel-title" class="font-bold text-sky-950 text-base">Détail des réponses</h3>
+                            <button type="button" onclick="document.getElementById('student-detail-panel').classList.add('hidden')" class="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">Fermer ✕</button>
+                        </div>
+                        <div id="detail-panel-content" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="text-center py-4 px-4 text-xs text-slate-500">
+        Éveil Scientifique & Géographique P5-P6 • La Terre, la Rotation et la Révolution
+    </footer>
+
+    <!-- ==========================================
+         MODALE SYSTÈME DE RÉVISION (CARTE MENTALE & MÉMO)
+         ========================================== -->
+    <div id="revision-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border-2 border-slate-300 overflow-hidden animate-pop">
+            <!-- En-tête Modale -->
+            <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-sky-900 px-5 py-4 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-white/15 p-2 rounded-xl">🧠</span>
+                    <div>
+                        <h3 class="font-title text-lg sm:text-xl font-bold leading-tight">Carte mentale & Mémo : La Terre</h3>
+                        <p id="revision-subtitle" class="text-xs text-sky-200">Outil d'aide et de révision pour les explorateurs</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeRevisionModal()" class="bg-white/15 hover:bg-white/25 text-white px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <span>Fermer</span>
+                    <span>✕</span>
+                </button>
+            </div>
+
+            <!-- Onglets -->
+            <div class="bg-slate-100 px-4 pt-3 border-b border-slate-200 flex gap-2 overflow-x-auto shrink-0">
+                <button type="button" onclick="switchRevisionTab('mindmap')" id="tab-btn-mindmap"
+                    class="rev-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm border-t-2 border-x-2 border-slate-200 bg-white text-indigo-900 -mb-px flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                    <span>🗺️</span> <span>Carte mentale interactive</span>
+                </button>
+                <button type="button" onclick="switchRevisionTab('table')" id="tab-btn-table"
+                    class="rev-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm border-t-2 border-x-2 border-transparent bg-slate-200/70 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                    <span>📊</span> <span>Tableau comparatif : Rotation vs Révolution</span>
+                </button>
+                <button type="button" onclick="switchRevisionTab('lexicon')" id="tab-btn-lexicon"
+                    class="rev-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm border-t-2 border-x-2 border-transparent bg-slate-200/70 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                    <span>📖</span> <span>Lexique & Repères</span>
+                </button>
+            </div>
+
+            <!-- Contenu des onglets -->
+            <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-50/70">
+
+                <!-- ONGLET 1 : CARTE MENTALE INTERACTIVE (4 BRANCHES) -->
+                <div id="rev-content-mindmap" class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2.5 text-xs text-indigo-950">
+                        <span class="font-bold">👆 Clique sur une branche colorée pour l'ouvrir ou la refermer !</span>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="toggleAllBranches(true)" class="underline font-bold hover:text-indigo-700 cursor-pointer">Tout déplier</button>
+                            <span>•</span>
+                            <button type="button" onclick="toggleAllBranches(false)" class="underline font-bold hover:text-indigo-700 cursor-pointer">Tout replier</button>
+                        </div>
+                    </div>
+
+                    <!-- Nœud Central -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-slate-900 text-white border-4 border-sky-400 px-6 py-3.5 rounded-2xl shadow-lg text-center max-w-md">
+                            <div class="text-[11px] uppercase tracking-widest text-sky-300 font-extrabold">Planète bleue du Système solaire</div>
+                            <div class="font-title text-xl sm:text-2xl font-bold">🌍 LA TERRE DANS L'ESPACE</div>
+                        </div>
+                        <div class="w-1 h-4 bg-slate-400"></div>
+                        <div class="w-4/5 h-1 bg-slate-400 rounded-full"></div>
+                    </div>
+
+                    <!-- Grille des 4 branches -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <!-- BRANCHE 1 : FORME & REPRÉSENTATIONS -->
+                        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl overflow-hidden shadow-xs">
+                            <button type="button" onclick="toggleBranch('b1')" class="w-full p-3.5 bg-gradient-to-r from-sky-600 to-blue-600 text-white flex items-center justify-between font-title text-lg font-bold cursor-pointer">
+                                <span>🌐 1. Forme & Représentations</span>
+                                <span id="icon-b1" class="bg-white/20 w-7 h-7 rounded-lg flex items-center justify-center text-base">−</span>
+                            </button>
+                            <div id="branch-b1" class="p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+                                <p>• <strong>Forme réelle :</strong> La Terre est une <strong>sphère</strong> légèrement aplatie aux pôles (un <em>géoïde</em>), vue depuis l'espace grâce aux <strong>photos satellites</strong>.</p>
+                                <p>• <strong>Représentations modernes :</strong></p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Le <strong>globe terrestre</strong> : maquette en 3D la plus fidèle (respecte les formes et distances).</li>
+                                    <li>Le <strong>planisphère</strong> : carte plate permettant de voir tous les continents d'un seul coup d'œil (mais déforme un peu les régions proches des pôles).</li>
+                                </ul>
+                                <p>• <strong>Attention aux pièges :</strong> Autrefois, on croyait la Terre <strong>plate</strong> (comme un disque entouré d'un fleuve géant, <em>Océanus</em>). La <strong>Pangée</strong> n'est pas une erreur : c'était le supercontinent unique il y a 200 millions d'années !</p>
+                            </div>
+                        </div>
+
+                        <!-- BRANCHE 2 : LA ROTATION -->
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl overflow-hidden shadow-xs">
+                            <button type="button" onclick="toggleBranch('b2')" class="w-full p-3.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white flex items-center justify-between font-title text-lg font-bold cursor-pointer">
+                                <span>☀️ 2. La Rotation (Jour / Nuit)</span>
+                                <span id="icon-b2" class="bg-white/20 w-7 h-7 rounded-lg flex items-center justify-center text-base">−</span>
+                            </button>
+                            <div id="branch-b2" class="p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+                                <p>• <strong>Définition :</strong> La Terre tourne <strong>sur elle-même</strong> d'Ouest en Est autour de son <strong>axe de rotation incliné</strong> (passant par les pôles Nord et Sud).</p>
+                                <p>• <strong>Durée :</strong> <strong>24 heures</strong> (= <strong>1 jour</strong>).</p>
+                                <p>• <strong>Conséquence :</strong> L'alternance entre le <strong>jour</strong> et la <strong>nuit</strong>.</p>
+                                <p>• <strong>Comment ça marche ?</strong> Le Soleil n'éclaire qu'une moitié de la Terre à la fois. Quand la Belgique (hémisphère Nord) est face au Soleil, il y fait <strong>jour</strong>, tandis qu'à l'opposé (ex: Australie, hémisphère Sud), il fait <strong>nuit</strong>.</p>
+                            </div>
+                        </div>
+
+                        <!-- BRANCHE 3 : LA RÉVOLUTION -->
+                        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl overflow-hidden shadow-xs">
+                            <button type="button" onclick="toggleBranch('b3')" class="w-full p-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between font-title text-lg font-bold cursor-pointer">
+                                <span>🍂 3. La Révolution (Les Saisons)</span>
+                                <span id="icon-b3" class="bg-white/20 w-7 h-7 rounded-lg flex items-center justify-center text-base">−</span>
+                            </button>
+                            <div id="branch-b3" class="p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+                                <p>• <strong>Définition :</strong> La Terre gravite (tourne) <strong>autour du Soleil</strong> en suivant une trajectoire ovale appelée <strong>orbite</strong>.</p>
+                                <p>• <strong>Durée :</strong> <strong>365 jours et 6 heures</strong> (= <strong>1 an</strong>). Tous les 4 ans, les 4 × 6h forment 24h supplémentaires : c'est une <strong>année bissextile</strong> (366 jours, avec un 29 février).</p>
+                                <p>• <strong>Conséquence :</strong> Grâce à l'<strong>inclinaison de l'axe</strong> de la Terre durant ce voyage, les rayons du Soleil chauffent plus ou moins chaque hémisphère : c'est l'alternance des <strong>4 saisons</strong> (inversées entre Nord et Sud !).</p>
+                            </div>
+                        </div>
+
+                        <!-- BRANCHE 4 : LA LUNE & LE SYSTÈME SOLAIRE -->
+                        <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl overflow-hidden shadow-xs">
+                            <button type="button" onclick="toggleBranch('b4')" class="w-full p-3.5 bg-gradient-to-r from-indigo-600 to-purple-700 text-white flex items-center justify-between font-title text-lg font-bold cursor-pointer">
+                                <span>🌙 4. La Lune & Système solaire</span>
+                                <span id="icon-b4" class="bg-white/20 w-7 h-7 rounded-lg flex items-center justify-center text-base">−</span>
+                            </button>
+                            <div id="branch-b4" class="p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+                                <p>• <strong>Dans le Système solaire :</strong> Le <strong>Soleil</strong> est notre étoile (il produit sa propre lumière). La <strong>Terre</strong> est la <strong>3e planète</strong> en partant du Soleil (après Mercure et Vénus).</p>
+                                <p>• <strong>La Lune :</strong> C'est l'unique <strong>satellite naturel</strong> de la Terre. Elle ne produit pas de lumière : elle capte et renvoie la lumière du Soleil.</p>
+                                <p>• <strong>Mouvement de la Lune :</strong> La Lune tourne autour de la Terre en environ <strong>28 jours</strong> (ce qui donne les phases de la Lune).</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ONGLET 2 : TABLEAU COMPARATIF ROTATION VS RÉVOLUTION -->
+                <div id="rev-content-table" class="hidden space-y-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="p-3.5 bg-slate-800 text-white font-extrabold w-1/4">Points clés</th>
+                                        <th class="p-3.5 bg-amber-600 text-white font-extrabold w-3/8">☀️ LA ROTATION</th>
+                                        <th class="p-3.5 bg-emerald-700 text-white font-extrabold w-3/8">🍂 LA RÉVOLUTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3.5 font-extrabold text-slate-800 bg-slate-50">Ce qui tourne</td>
+                                        <td class="p-3.5 text-slate-700">La planète <strong>Terre</strong></td>
+                                        <td class="p-3.5 text-slate-700">La planète <strong>Terre</strong> (avec la Lune)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/40">
+                                        <td class="p-3.5 font-extrabold text-slate-800 bg-slate-50">Autour de quoi ?</td>
+                                        <td class="p-3.5 text-slate-700"><strong>Sur elle-même</strong> (autour de son axe incliné)</td>
+                                        <td class="p-3.5 text-slate-700"><strong>Autour du Soleil</strong> (en suivant son orbite)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-extrabold text-slate-800 bg-slate-50">Durée exacte</td>
+                                        <td class="p-3.5 text-slate-700"><strong>24 heures</strong> (= <strong>1 jour</strong>)</td>
+                                        <td class="p-3.5 text-slate-700"><strong>365 jours et 6 heures</strong> (= <strong>1 an</strong>)<br><span class="text-xs text-slate-500">(366 jours tous les 4 ans : année bissextile)</span></td>
+                                    </tr>
+                                    <tr class="bg-slate-50/40">
+                                        <td class="p-3.5 font-extrabold text-slate-800 bg-slate-50">Conséquence principale</td>
+                                        <td class="p-3.5 text-slate-700">L'alternance du <strong>jour</strong> et de la <strong>nuit</strong></td>
+                                        <td class="p-3.5 text-slate-700">L'alternance des <strong>4 saisons</strong> (grâce à l'axe incliné)</td>
+                                    </tr>
+                                    <tr class="bg-indigo-50/60">
+                                        <td class="p-3.5 font-extrabold text-indigo-950 bg-indigo-100/60">💡 Astuce mémo</td>
+                                        <td class="p-3.5 font-bold text-amber-800">r<span class="underline text-lg">O</span>tation = 1 j<span class="underline text-lg">O</span>ur</td>
+                                        <td class="p-3.5 font-bold text-emerald-800">r<span class="underline text-lg">É</span>volution = 1 ann<span class="underline text-lg">É</span>e</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONGLET 3 : LEXIQUE & REPÈRES -->
+                <div id="rev-content-lexicon" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🪐 Planète</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Corps céleste sphérique qui ne produit pas sa propre lumière et qui tourne (gravite) autour d'une étoile. La Terre est la 3e planète du Système solaire.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🌙 Satellite naturel</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Astre qui tourne autour d'une planète. La <strong>Lune</strong> est l'unique satellite naturel de la Terre (elle tourne autour d'elle en ~28 jours).</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🌐 Globe terrestre</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Maquette sphérique de la Terre. C'est la représentation la plus fidèle car elle ne déforme pas les continents ni les océans.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🗺️ Planisphère</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Représentation à plat de toute la surface du globe terrestre sur une carte. Pratique pour tout voir d'un coup, mais déforme les pôles.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🦖 Pangée</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Nom donné par les scientifiques au supercontinent unique qui regroupait presque toutes les terres émergées il y a 200 millions d'années.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">📐 Axe de rotation</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Ligne imaginaire inclinée (~23,5°) passant par le pôle Nord et le pôle Sud autour de laquelle la Terre tourne sur elle-même.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">💫 Orbite</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Trajectoire légèrement ovale (elliptique) que suit une planète autour de son étoile (ou un satellite autour de sa planète).</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                        <h4 class="font-extrabold text-slate-800 text-sm">🌦️ Solstices & Équinoxes</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1"><strong>Solstices</strong> (21 juin / 21 déc.) : jour le plus long ou le plus court de l'année. <strong>Équinoxes</strong> (20 mars / 22 sept.) : durée du jour égale à celle de la nuit.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pied de la modale -->
+            <div class="bg-slate-100 px-5 py-3 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <span id="revision-footer-note" class="text-xs text-slate-500 font-semibold">
+                    Consulte cette fiche dès que tu as un doute !
+                </span>
+                <button type="button" onclick="closeRevisionModal()" class="btn-3d btn-primary text-white font-title text-sm sm:text-base px-5 py-2 rounded-xl cursor-pointer">
+                    Retourner à l'activité
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE ACCÈS ENSEIGNANT (CODE PIN)
+         ========================================== -->
+    <div id="teacher-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-slate-200 animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-title text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span>🔐</span> Accès Enseignant
+                </h3>
+                <button type="button" onclick="closeTeacherModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">
+                Entrez le code PIN pour consulter les résultats et exporter les notes de la classe.
+            </p>
+            <input type="password" id="teacher-pin-input" maxlength="8" placeholder="••••" 
+                class="w-full text-center text-2xl tracking-widest font-extrabold py-3 px-4 rounded-2xl border-2 border-slate-300 focus:border-sky-500 outline-none mb-2"
+                onkeydown="if(event.key === 'Enter') verifyTeacherPin()">
+            <p class="text-xs text-slate-400 text-center mb-4">
+                Code PIN par défaut : <strong class="text-slate-600">1234</strong>
+            </p>
+            <p id="pin-error" class="hidden text-red-600 text-xs font-bold text-center mb-3">
+                Code incorrect. Indice : 1234.
+            </p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeTeacherModal()" class="flex-1 py-2.5 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                    Annuler
+                </button>
+                <button type="button" onclick="verifyTeacherPin()" class="flex-1 py-2.5 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 transition cursor-pointer">
+                    Valider
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE CONFIRMATION QUITTER PARTIE
+         ========================================== -->
+    <div id="home-confirm-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-slate-200 animate-pop">
+            <h3 class="font-title text-xl font-bold text-slate-800 mb-2">Quitter la mission en cours ?</h3>
+            <p class="text-sm text-slate-600 mb-5">
+                Si tu retournes à l'écran d'accueil maintenant, ton score actuel ne sera pas enregistré.
+            </p>
+            <div class="flex gap-2">
+                <button type="button" onclick="document.getElementById('home-confirm-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+                    Continuer
+                </button>
+                <button type="button" onclick="goHomeNow()" class="flex-1 py-2.5 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 cursor-pointer">
+                    Quitter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ILLUSTRATIONS SVG PÉDAGOGIQUES POUR LES DÉFIS
+        // =========================================================================
+        const SVG_VISUALS = {
+            // Schéma jour/nuit Bruxelles (Hémisphère Nord) vs Sydney (Hémisphère Sud)
+            dayNight: `
+                <svg viewBox="0 0 420 170" class="w-full max-w-md h-auto">
+                    <!-- Rayons du Soleil à gauche -->
+                    <circle cx="25" cy="85" r="45" fill="#fbbf24"/>
+                    <g stroke="#fde047" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="80" y1="45" x2="135" y2="45"/>
+                        <line x1="85" y1="85" x2="135" y2="85"/>
+                        <line x1="80" y1="125" x2="135" y2="125"/>
+                    </g>
+                    <text x="25" y="152" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">SOLEIL</text>
+
+                    <!-- Terre coupée en 2 (Jour à gauche, Nuit à droite) -->
+                    <g transform="translate(235, 85)">
+                        <!-- Moitié nuit -->
+                        <circle cx="0" cy="0" r="52" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                        <!-- Moitié jour (demi-cercle gauche) -->
+                        <path d="M 0 -52 A 52 52 0 0 0 0 52 Z" fill="#0ea5e9"/>
+                        <!-- Équateur -->
+                        <line x1="-54" y1="10" x2="54" y2="-10" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 3"/>
+                        <!-- Axe incliné -->
+                        <line x1="14" y1="-66" x2="-14" y2="66" stroke="#fbbf24" stroke-width="2.5"/>
+                        <!-- Point Belgique (Jour, Hémisphère Nord) -->
+                        <circle cx="-24" cy="-22" r="5" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
+                        <text x="-35" y="-32" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="end">🇧🇪 Belgique (Jour)</text>
+                        <!-- Point Australie (Nuit, Hémisphère Sud) -->
+                        <circle cx="28" cy="22" r="5" fill="#94a3b8" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="38" y="34" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="start">🇦🇺 Australie (Nuit)</text>
+                    </g>
+                </svg>
+            `,
+            // Schéma Expérience Lampe + Boule de polystyrène + Punaise (Ex. 8 de l'évaluation)
+            lampExperiment: `
+                <svg viewBox="0 0 420 155" class="w-full max-w-md h-auto">
+                    <!-- Lampe -->
+                    <rect x="25" y="125" width="50" height="10" rx="4" fill="#94a3b8"/>
+                    <path d="M50 125 L50 70 L85 50" stroke="#cbd5e1" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <polygon points="80,35 115,22 115,78 80,65" fill="#e2e8f0"/>
+                    <!-- Faisceau lumineux -->
+                    <polygon points="115,25 245,15 245,125 115,75" fill="#fef08a" opacity="0.22"/>
+                    <text x="65" y="148" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">1. Lampe</text>
+
+                    <!-- Boule en polystyrène sur pic à brochette -->
+                    <line x1="255" y1="20" x2="255" y2="138" stroke="#d97706" stroke-width="3"/>
+                    <circle cx="255" cy="70" r="36" fill="#475569"/>
+                    <path d="M 255 34 A 36 36 0 0 0 255 106 Z" fill="#f8fafc"/>
+                    <!-- Punaise -->
+                    <circle cx="235" cy="55" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+                    <text x="255" y="148" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">2. Boule + 3. Punaise</text>
+                </svg>
+            `,
+            // Schéma Orbite / Révolution autour du Soleil (Ex. 11 de l'évaluation)
+            revolutionOrbit: `
+                <svg viewBox="0 0 420 165" class="w-full max-w-md h-auto">
+                    <!-- Orbite elliptique -->
+                    <ellipse cx="210" cy="82" rx="145" ry="56" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+                    <!-- Soleil au centre -->
+                    <circle cx="210" cy="82" r="24" fill="#fbbf24"/>
+                    <circle cx="210" cy="82" r="32" fill="#fbbf24" opacity="0.25"/>
+                    <text x="210" y="124" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">SOLEIL</text>
+
+                    <!-- 4 positions de la Terre avec axe incliné -->
+                    <g transform="translate(65, 82)">
+                        <circle r="13" fill="#0ea5e9"/>
+                        <line x1="5" y1="-18" x2="-5" y2="18" stroke="#fbbf24" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(355, 82)">
+                        <circle r="13" fill="#0ea5e9"/>
+                        <line x1="5" y1="-18" x2="-5" y2="18" stroke="#fbbf24" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(210, 26)">
+                        <circle r="11" fill="#0ea5e9"/>
+                        <line x1="4" y1="-15" x2="-4" y2="15" stroke="#fbbf24" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(210, 138)">
+                        <circle r="11" fill="#0ea5e9"/>
+                        <line x1="4" y1="-15" x2="-4" y2="15" stroke="#fbbf24" stroke-width="2"/>
+                    </g>
+                    <!-- Flèches de sens -->
+                    <path d="M120 35 L108 42 L117 48" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                    <path d="M300 130 L312 123 L303 117" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                </svg>
+            `,
+            // Schéma Anciennes représentations vs Actuelles (Ex. 7 de l'évaluation)
+            representations: `
+                <div class="grid grid-cols-3 gap-3 w-full max-w-lg text-center">
+                    <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-600">
+                        <svg viewBox="0 0 100 70" class="w-full h-14 mx-auto">
+                            <ellipse cx="50" cy="40" rx="42" ry="14" fill="#38bdf8" stroke="#fde047" stroke-width="2"/>
+                            <path d="M25 38 Q50 28 75 38 Q50 46 25 38 Z" fill="#4ade80"/>
+                        </svg>
+                        <span class="text-[11px] font-bold text-amber-300 block mt-1">A. Disque plat (Antiquité)</span>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-600">
+                        <svg viewBox="0 0 100 70" class="w-full h-14 mx-auto">
+                            <circle cx="50" cy="35" r="24" fill="#0284c7" stroke="#e2e8f0" stroke-width="1.5"/>
+                            <path d="M38 25 Q48 20 55 30 T62 42 Q48 48 40 38 Z" fill="#22c55e"/>
+                        </svg>
+                        <span class="text-[11px] font-bold text-sky-300 block mt-1">B. Photo satellite</span>
+                    </div>
+                    <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-600">
+                        <svg viewBox="0 0 100 70" class="w-full h-14 mx-auto">
+                            <rect x="12" y="14" width="76" height="42" rx="18" fill="#0ea5e9" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <circle cx="35" cy="32" r="8" fill="#4ade80"/>
+                            <circle cx="65" cy="36" r="10" fill="#4ade80"/>
+                        </svg>
+                        <span class="text-[11px] font-bold text-sky-300 block mt-1">C. Planisphère</span>
+                    </div>
+                </div>
+            `
+        };
+
+        // =========================================================================
+        // BASE DE DONNÉES DES 15 DÉFIS PÉDAGOGIQUES (P5-P6)
+        // =========================================================================
+        const QUESTIONS = [
+            {
+                id: 1,
+                category: "Représentations de la Terre",
+                type: "qcm",
+                typeLabel: "Choix Multiple Visuel",
+                visualKey: "representations",
+                question: "Parmi ces représentations, laquelle correspond à une ANCIENNE croyance erronée sur la forme de la Terre ?",
+                options: [
+                    "La représentation B (la photo satellite)",
+                    "La représentation A (un disque plat entouré d'un océan)",
+                    "La représentation C (le planisphère moderne)",
+                    "Le globe terrestre en 3D"
+                ],
+                correctIndex: 1,
+                explanation: "Dans l'Antiquité (par exemple chez certains savants grecs comme Hécatée), on imaginait que la Terre était un disque plat entouré d'un fleuve géant appelé Océanus. Aujourd'hui, les satellites prouvent qu'elle est sphérique !"
+            },
+            {
+                id: 2,
+                category: "Histoire de la Terre",
+                type: "qcm",
+                typeLabel: "Choix Multiple",
+                question: "Sur certains schémas scientifiques, on voit un seul bloc de continents appelé la « Pangée ». De quoi s'agit-il ?",
+                options: [
+                    "D'une erreur des savants du Moyen Âge qui ne connaissaient pas l'Amérique",
+                    "D'une planète voisine de la Terre",
+                    "De l'ancien supercontinent unique qui existait il y a environ 200 millions d'années",
+                    "D'une carte de la face cachée de la Lune"
+                ],
+                correctIndex: 2,
+                explanation: "La Pangée n'est pas une erreur ! Il y a 200 millions d'années, tous les continents étaient réunis en un seul supercontinent avant de se séparer très lentement."
+            },
+            {
+                id: 3,
+                category: "Outils du géographe",
+                type: "qcm",
+                typeLabel: "Choix Multiple",
+                question: "Quelle est la différence principale entre un globe terrestre et un planisphère ?",
+                options: [
+                    "Le globe montre uniquement les océans, le planisphère uniquement les continents",
+                    "Le globe est en 3D et respecte les vraies formes, tandis que le planisphère est une carte plate qui déforme un peu les pôles",
+                    "Le planisphère tourne autour du Soleil, mais pas le globe",
+                    "Il n'y a aucune différence, ce sont deux synonymes"
+                ],
+                correctIndex: 1,
+                explanation: "Le globe terrestre est une maquette fidèle en volume (sphère). Le planisphère permet de voir toute la Terre à plat d'un seul coup d'œil, mais mettre une sphère à plat étire les régions proches des pôles."
+            },
+            {
+                id: 4,
+                category: "Système solaire & Rotation",
+                type: "fill",
+                typeLabel: "Texte à trous (Clique sur les mots)",
+                question: "Complète ce texte scientifique sur la Terre et le phénomène du jour et de la nuit :",
+                segments: [
+                    "La Terre est une ",
+                    " qui fait partie du système ",
+                    ". Elle a un ",
+                    " naturel qui s'appelle la ",
+                    ". La Terre tourne sur elle-même en ",
+                    ". Ce phénomène s'appelle la ",
+                    " et engendre l'alternance entre le ",
+                    " et la ",
+                    "."
+                ],
+                blanks: ["planète", "solaire", "satellite", "Lune", "1 jour", "rotation", "jour", "nuit"],
+                wordBank: ["Lune", "rotation", "planète", "nuit", "1 jour", "solaire", "jour", "satellite"],
+                explanation: "La Terre est une planète du système solaire avec un satellite naturel : la Lune. Sa rotation sur elle-même dure 24 heures (1 jour) et crée l'alternance jour/nuit."
+            },
+            {
+                id: 5,
+                category: "Jour et Nuit",
+                type: "qcm",
+                typeLabel: "Observation & Raisonnement",
+                visualKey: "dayNight",
+                question: "Deux photos sont prises au même instant : il fait grand jour sur la Grand-Place de Bruxelles (Belgique), mais il fait nuit noire devant l'Opéra de Sydney (Australie). Pourquoi ?",
+                options: [
+                    "Parce que le Soleil s'éteint pendant la nuit en Australie",
+                    "Parce que la Terre est sphérique et que le Soleil n'éclaire qu'une seule moitié à la fois",
+                    "Parce que l'Australie est beaucoup plus loin du Soleil que la Belgique",
+                    "Parce que la Lune cache le Soleil au-dessus de l'Australie chaque soir"
+                ],
+                correctIndex: 1,
+                explanation: "La Terre étant une boule (sphère), les rayons du Soleil ne peuvent éclairer qu'une face à la fois. Quand la Belgique (hémisphère Nord) est tournée vers le Soleil, l'Australie (hémisphère Sud, à l'opposé) est dans l'ombre !"
+            },
+            {
+                id: 6,
+                category: "Démarche scientifique",
+                type: "qcm",
+                typeLabel: "Analyse d'expérience",
+                visualKey: "lampExperiment",
+                question: "En classe, on réalise l'expérience ci-dessus pour comprendre le jour et la nuit. À quoi correspond chaque objet dans la réalité ?",
+                options: [
+                    "Lampe = Lune / Boule = Soleil / Punaise = Étoile",
+                    "Lampe = Soleil / Boule = Terre / Punaise = Un pays ou un habitant",
+                    "Lampe = Étoile polaire / Boule = Lune / Punaise = Satellite",
+                    "Lampe = Terre / Boule = Soleil / Punaise = Équateur"
+                ],
+                correctIndex: 1,
+                explanation: "Dans cette modélisation, la lampe représente le Soleil (source de lumière), la boule en polystyrène représente la Terre et la punaise permet de repérer un lieu précis (comme la Belgique) qui passe de la lumière (jour) à l'ombre (nuit) quand on fait tourner la boule."
+            },
+            {
+                id: 7,
+                category: "Devinettes de l'espace",
+                type: "qcm",
+                typeLabel: "Qui suis-je ?",
+                question: "Devinette : « Je suis la troisième planète du Système solaire en partant du Soleil. Qui suis-je ? »",
+                options: [
+                    "Mars",
+                    "La Lune",
+                    "La Terre",
+                    "Vénus"
+                ],
+                correctIndex: 2,
+                explanation: "L'ordre des planètes à partir du Soleil est : Mercure (1), Vénus (2), la Terre (3), Mars (4), Jupiter (5), Saturne (6), Uranus (7) et Neptune (8)."
+            },
+            {
+                id: 8,
+                category: "Devinettes de l'espace",
+                type: "qcm",
+                typeLabel: "Qui suis-je ?",
+                question: "Devinette : « Je ne produis pas ma propre lumière : je capte la lumière du Soleil et je la renvoie vers la Terre. Qui suis-je ? »",
+                options: [
+                    "L'étoile Polaire",
+                    "La Lune (le satellite naturel de la Terre)",
+                    "Le Soleil",
+                    "Une comète"
+                ],
+                correctIndex: 1,
+                explanation: "Contrairement au Soleil qui est une étoile et fabrique sa lumière, la Lune agit comme un miroir géant : elle réfléchit la lumière du Soleil."
+            },
+            {
+                id: 9,
+                category: "Vocabulaire astronomique",
+                type: "qcm",
+                typeLabel: "Choix Multiple",
+                visualKey: "revolutionOrbit",
+                question: "Comment s'appelle le trajet légèrement ovale que dessine la Terre autour de son étoile (le Soleil) ?",
+                options: [
+                    "Un axe de rotation",
+                    "Un méridien",
+                    "Une orbite",
+                    "Un équateur"
+                ],
+                correctIndex: 2,
+                explanation: "La trajectoire d'une planète autour de son étoile s'appelle une orbite. On dit que les planètes gravitent sur leur orbite autour du Soleil."
+            },
+            {
+                id: 10,
+                category: "La Révolution",
+                type: "fill",
+                typeLabel: "Texte à trous (Clique sur les mots)",
+                question: "Complète maintenant ce texte sur le deuxième mouvement de la Terre :",
+                segments: [
+                    "En plus de tourner sur elle-même, la Terre tourne aussi autour du ",
+                    " en ",
+                    ". Ce mouvement s'appelle la ",
+                    ". Comme l'axe de la Terre est ",
+                    ", ce voyage provoque l'alternance des 4 ",
+                    "."
+                ],
+                blanks: ["Soleil", "1 an", "révolution", "incliné", "saisons"],
+                wordBank: ["saisons", "Soleil", "incliné", "1 an", "révolution"],
+                explanation: "La révolution de la Terre autour du Soleil dure 1 an (365 jours et 6 heures). Combinée à l'inclinaison de l'axe terrestre, elle explique les 4 saisons !"
+            },
+            {
+                id: 11,
+                category: "Rotation ou Révolution ?",
+                type: "classify",
+                typeLabel: "Classe les affirmations",
+                question: "Indique si chaque affirmation correspond à la ROTATION ou à la RÉVOLUTION de la Terre :",
+                items: [
+                    { text: "La Terre tourne sur elle-même en 24 heures.", answer: "rotation" },
+                    { text: "La Terre fait un tour complet autour du Soleil en 365 jours et 6 heures.", answer: "revolution" },
+                    { text: "Ce mouvement provoque l'alternance du jour et de la nuit.", answer: "rotation" },
+                    { text: "Ce mouvement provoque l'alternance des 4 saisons.", answer: "revolution" }
+                ],
+                explanation: "Astuce mémo : rOtation = 1 jOur (sur elle-même, jour/nuit). rÉvolution = 1 annÉe (autour du Soleil, 4 saisons)."
+            },
+            {
+                id: 12,
+                category: "Calendrier & Temps",
+                type: "qcm",
+                typeLabel: "Raisonnement scientifique",
+                question: "La Terre met exactement 365 jours et 6 heures pour faire le tour du Soleil. Quelle est la conséquence sur notre calendrier tous les 4 ans ?",
+                options: [
+                    "On enlève un jour au mois de janvier",
+                    "On ajoute un 29 février : c'est une année bissextile de 366 jours",
+                    "Il y a deux étés dans la même année",
+                    "La journée dure 30 heures au lieu de 24 heures"
+                ],
+                correctIndex: 1,
+                explanation: "6 heures × 4 ans = 24 heures, soit 1 journée entière ! Tous les 4 ans, on rattrape ce retard en ajoutant le 29 février : l'année compte alors 366 jours (année bissextile)."
+            },
+            {
+                id: 13,
+                category: "Les Saisons & Hémisphères",
+                type: "tf",
+                typeLabel: "Vrai ou Faux",
+                question: "En décembre, c'est l'hiver en Belgique (hémisphère Nord), mais c'est l'été en Argentine et en Australie (hémisphère Sud).",
+                options: ["Vrai", "Faux"],
+                correctIndex: 0,
+                explanation: "C'est VRAI ! À cause de l'inclinaison de l'axe de la Terre, les saisons sont toujours inversées entre l'hémisphère Nord et l'hémisphère Sud."
+            },
+            {
+                id: 14,
+                category: "Vrai ou Faux",
+                type: "tf",
+                typeLabel: "Vrai ou Faux",
+                question: "Si l'axe de rotation de la Terre était parfaitement droit (non incliné), il n'y aurait pas de saisons sur Terre.",
+                options: ["Vrai", "Faux"],
+                correctIndex: 0,
+                explanation: "C'est VRAI ! C'est l'inclinaison de l'axe terrestre (~23,5°) qui fait qu'un hémisphère reçoit des rayons du Soleil plus directs (été) pendant que l'autre reçoit des rayons plus obliques (hiver)."
+            },
+            {
+                id: 15,
+                category: "Synthèse finale",
+                type: "qcm",
+                typeLabel: "Défi final de l'astronome",
+                question: "Quel mouvement la Lune effectue-t-elle autour de la Terre, et en combien de temps environ ?",
+                options: [
+                    "Elle tourne autour de la Terre en 24 heures",
+                    "Elle tourne autour de la Terre en environ 28 jours",
+                    "Elle tourne autour de la Terre en 365 jours",
+                    "La Lune est immobile dans le ciel"
+                ],
+                correctIndex: 1,
+                explanation: "La Lune effectue une révolution autour de la Terre en environ 28 jours (un mois lunaire), ce qui nous fait observer ses différentes phases (nouvelle lune, premier quartier, pleine lune, dernier quartier)."
+            }
+        ];
+
+        // =========================================================================
+        // GESTION DE L'ÉTAT ET DU LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'mission_espace_terre_p5p6_v1';
+        const TEACHER_PIN = '1234';
+
+        let currentStudent = {
+            name: '',
+            studentClass: 'P5'
+        };
+
+        let gameState = {
+            isActive: false,
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            memoOpens: 0,
+            history: [],
+            // États temporaires pour les exercices interactifs (textes à trous / classement)
+            fillUserSlots: [],
+            classifyUserAnswers: []
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectClass('P5');
+        });
+
+        // =========================================================================
+        // SYSTÈME DE RÉVISION (CARTE MENTALE & MÉMO)
+        // =========================================================================
+        function openRevisionModal() {
+            const subtitle = document.getElementById('revision-subtitle');
+            const footerNote = document.getElementById('revision-footer-note');
+
+            if (gameState.isActive) {
+                gameState.memoOpens++;
+                updateMemoBadges();
+                subtitle.textContent = `Consultation n°${gameState.memoOpens} pendant la mission (enregistrée dans ton bilan)`;
+                footerNote.textContent = `Mémo consulté ${gameState.memoOpens} fois pendant cette activité.`;
+            } else {
+                subtitle.textContent = "Révision libre avant de démarrer ta mission (non comptabilisée)";
+                footerNote.textContent = "Astuce : ce bouton reste accessible en haut de l'écran pendant tout le jeu.";
+            }
+
+            switchRevisionTab('mindmap');
+            document.getElementById('revision-modal').classList.remove('hidden');
+        }
+
+        function closeRevisionModal() {
+            document.getElementById('revision-modal').classList.add('hidden');
+        }
+
+        function updateMemoBadges() {
+            const headerCounter = document.getElementById('header-memo-counter');
+            const gameBadge = document.getElementById('game-memo-badge');
+
+            if (gameState.isActive) {
+                headerCounter.classList.remove('hidden');
+                headerCounter.textContent = gameState.memoOpens;
+            } else {
+                headerCounter.classList.add('hidden');
+            }
+
+            if (gameBadge) {
+                gameBadge.textContent = gameState.memoOpens;
+            }
+        }
+
+        function switchRevisionTab(tabName) {
+            ['mindmap', 'table', 'lexicon'].forEach(name => {
+                const content = document.getElementById(`rev-content-${name}`);
+                const btn = document.getElementById(`tab-btn-${name}`);
+                if (name === tabName) {
+                    content.classList.remove('hidden');
+                    btn.classList.remove('border-transparent', 'bg-slate-200/70', 'text-slate-600');
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-indigo-900', '-mb-px');
+                } else {
+                    content.classList.add('hidden');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-indigo-900', '-mb-px');
+                    btn.classList.add('border-transparent', 'bg-slate-200/70', 'text-slate-600');
+                }
+            });
+        }
+
+        function toggleBranch(branchId) {
+            const content = document.getElementById(`branch-${branchId}`);
+            const icon = document.getElementById(`icon-${branchId}`);
+            if (!content || !icon) return;
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        function toggleAllBranches(expand) {
+            ['b1', 'b2', 'b3', 'b4'].forEach(id => {
+                const content = document.getElementById(`branch-${id}`);
+                const icon = document.getElementById(`icon-${id}`);
+                if (content && icon) {
+                    if (expand) {
+                        content.classList.remove('hidden');
+                        icon.textContent = '−';
+                    } else {
+                        content.classList.add('hidden');
+                        icon.textContent = '+';
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // NAVIGATION & IDENTIFICATION DE L'ÉLÈVE
+        // =========================================================================
+        function selectClass(className) {
+            currentStudent.studentClass = className;
+            document.querySelectorAll('.class-btn').forEach(btn => {
+                btn.classList.remove('border-sky-500', 'bg-sky-50', 'text-sky-900');
+                btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-class-${className}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-600');
+                activeBtn.classList.add('border-sky-500', 'bg-sky-50', 'text-sky-900');
+            }
+        }
+
+        function showScreen(screenId) {
+            ['screen-welcome', 'screen-game', 'screen-end', 'screen-teacher'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const headerBadge = document.getElementById('header-player-badge');
+            if (screenId === 'screen-game' || screenId === 'screen-end') {
+                headerBadge.classList.remove('hidden');
+                headerBadge.classList.add('flex');
+                document.getElementById('header-player-name').textContent = currentStudent.name;
+                document.getElementById('header-player-class').textContent = currentStudent.studentClass;
+            } else {
+                headerBadge.classList.add('hidden');
+                headerBadge.classList.remove('flex');
+            }
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('student-name');
+            const nameError = document.getElementById('name-error');
+            const cleanName = nameInput.value.trim();
+
+            if (!cleanName) {
+                nameError.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            currentStudent.name = cleanName;
+
+            gameState = {
+                isActive: true,
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                memoOpens: 0,
+                history: [],
+                fillUserSlots: [],
+                classifyUserAnswers: []
+            };
+
+            updateScoreDisplay();
+            updateMemoBadges();
+            showScreen('screen-game');
+            renderQuestion();
+        }
+
+        function confirmReturnHome() {
+            if (gameState.isActive && gameState.currentIndex > 0) {
+                document.getElementById('home-confirm-modal').classList.remove('hidden');
+            } else {
+                goHomeNow();
+            }
+        }
+
+        function goHomeNow() {
+            gameState.isActive = false;
+            updateMemoBadges();
+            document.getElementById('home-confirm-modal').classList.add('hidden');
+            showScreen('screen-welcome');
+        }
+
+        // =========================================================================
+        // RENDU DYNAMIQUE DES 15 DÉFIS
+        // =========================================================================
+        function updateScoreDisplay() {
+            document.getElementById('live-score').textContent = `${gameState.score} / ${QUESTIONS.length}`;
+        }
+
+        function renderQuestion() {
+            const q = QUESTIONS[gameState.currentIndex];
+            gameState.answered = false;
+
+            // En-tête de progression
+            document.getElementById('question-counter').textContent = `Défi ${gameState.currentIndex + 1} sur ${QUESTIONS.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-type-badge').textContent = q.typeLabel;
+
+            const progressPercent = (gameState.currentIndex / QUESTIONS.length) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(6, progressPercent)}%`;
+
+            // Énoncé
+            document.getElementById('question-text').textContent = q.question;
+
+            // Illustration SVG optionnelle
+            const visualBox = document.getElementById('question-visual');
+            if (q.visualKey && SVG_VISUALS[q.visualKey]) {
+                visualBox.innerHTML = SVG_VISUALS[q.visualKey];
+                visualBox.classList.remove('hidden');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.add('hidden');
+            }
+
+            // Masquer le feedback
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            const container = document.getElementById('answers-container');
+            container.innerHTML = '';
+
+            // 1. TYPE VRAI / FAUX
+            if (q.type === 'tf') {
+                container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => handleStandardAnswer(idx);
+                    btn.className = 'answer-btn btn-3d btn-card p-6 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition';
+                    btn.innerHTML = `
+                        <span class="text-3xl">${idx === 0 ? '✅' : '❌'}</span>
+                        <span class="font-title text-xl font-bold text-slate-800">${opt}</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+            // 2. TYPE TEXTE À TROUS CLIQUABLE
+            else if (q.type === 'fill') {
+                gameState.fillUserSlots = new Array(q.blanks.length).fill(null);
+                container.className = 'space-y-5';
+
+                // Construction du paragraphe à trous
+                const paragraphDiv = document.createElement('div');
+                paragraphDiv.className = 'p-5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-base sm:text-lg leading-loose text-slate-800 font-semibold';
+
+                let html = '';
+                q.segments.forEach((seg, i) => {
+                    html += `<span>${seg}</span>`;
+                    if (i < q.blanks.length) {
+                        html += `<span id="slot-${i}" onclick="clearFillSlot(${i})" class="blank-slot" title="Clique pour retirer ce mot">...</span>`;
+                    }
+                });
+                paragraphDiv.innerHTML = html;
+                container.appendChild(paragraphDiv);
+
+                // Banque de mots cliquables
+                const bankWrapper = document.createElement('div');
+                bankWrapper.className = 'space-y-2';
+                bankWrapper.innerHTML = `<p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Banque de mots (clique dans l'ordre ou sur un trou pour corriger) :</p>`;
+
+                const wordsGrid = document.createElement('div');
+                wordsGrid.id = 'word-bank-grid';
+                wordsGrid.className = 'flex flex-wrap gap-2.5';
+
+                q.wordBank.forEach((word, wIdx) => {
+                    const wBtn = document.createElement('button');
+                    wBtn.type = 'button';
+                    wBtn.id = `bank-word-${wIdx}`;
+                    wBtn.textContent = word;
+                    wBtn.onclick = () => selectWordFromBank(wIdx, word);
+                    wBtn.className = 'btn-3d btn-card px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base text-slate-800 cursor-pointer';
+                    wordsGrid.appendChild(wBtn);
+                });
+                bankWrapper.appendChild(wordsGrid);
+                container.appendChild(bankWrapper);
+
+                // Bouton de validation
+                const validateBtn = document.createElement('button');
+                validateBtn.type = 'button';
+                validateBtn.id = 'btn-validate-fill';
+                validateBtn.onclick = validateFillExercise;
+                validateBtn.disabled = true;
+                validateBtn.className = 'btn-3d btn-emerald text-white font-title text-lg px-6 py-3 rounded-xl opacity-50 cursor-not-allowed transition';
+                validateBtn.textContent = 'Vérifier mes réponses ✓';
+                container.appendChild(validateBtn);
+            }
+            // 3. TYPE CLASSEMENT (ROTATION OU RÉVOLUTION)
+            else if (q.type === 'classify') {
+                gameState.classifyUserAnswers = new Array(q.items.length).fill(null);
+                container.className = 'space-y-4';
+
+                const listDiv = document.createElement('div');
+                listDiv.className = 'space-y-3';
+
+                q.items.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    row.id = `classify-row-${idx}`;
+                    row.className = 'p-4 bg-slate-50 border-2 border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition';
+                    row.innerHTML = `
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">${idx + 1}. ${item.text}</p>
+                        <div class="flex gap-2 shrink-0">
+                            <button type="button" id="cls-btn-${idx}-rotation" onclick="selectClassifyChoice(${idx}, 'rotation')"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-amber-500 transition cursor-pointer">
+                                ☀️ Rotation
+                            </button>
+                            <button type="button" id="cls-btn-${idx}-revolution" onclick="selectClassifyChoice(${idx}, 'revolution')"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-600 transition cursor-pointer">
+                                🍂 Révolution
+                            </button>
+                        </div>
+                    `;
+                    listDiv.appendChild(row);
+                });
+                container.appendChild(listDiv);
+
+                const validateBtn = document.createElement('button');
+                validateBtn.type = 'button';
+                validateBtn.id = 'btn-validate-classify';
+                validateBtn.onclick = validateClassifyExercise;
+                validateBtn.disabled = true;
+                validateBtn.className = 'btn-3d btn-emerald text-white font-title text-lg px-6 py-3 rounded-xl opacity-50 cursor-not-allowed transition';
+                validateBtn.textContent = 'Vérifier mon classement ✓';
+                container.appendChild(validateBtn);
+            }
+            // 4. TYPE QCM CLASSIQUE (4 CHOIX)
+            else {
+                container.className = 'grid grid-cols-1 gap-3';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => handleStandardAnswer(idx);
+                    btn.className = 'answer-btn btn-3d btn-card p-4 rounded-2xl text-left flex items-center gap-4 cursor-pointer transition';
+                    btn.innerHTML = `
+                        <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-900 font-extrabold flex items-center justify-center shrink-0 border border-sky-300">
+                            ${letters[idx]}
+                        </span>
+                        <span class="font-bold text-base sm:text-lg text-slate-800">${opt}</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        // --- Gestion QCM & Vrai/Faux ---
+        function handleStandardAnswer(selectedIndex) {
+            if (gameState.answered) return;
+            gameState.answered = true;
+
+            const q = QUESTIONS[gameState.currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            if (isCorrect) {
+                gameState.score++;
+                updateScoreDisplay();
+            }
+
+            gameState.history.push({
+                questionId: q.id,
+                questionText: q.question,
+                userAnswer: q.options[selectedIndex],
+                correctAnswer: q.options[q.correctIndex],
+                isCorrect: isCorrect
+            });
+
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('btn-card', 'hover:border-sky-600');
+                if (idx === q.correctIndex) {
+                    btn.classList.add('bg-emerald-100', 'border-2', 'border-emerald-600', 'text-emerald-950');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-2', 'border-red-500', 'text-red-950');
+                } else {
+                    btn.classList.add('bg-slate-100', 'border', 'border-slate-200', 'opacity-60');
+                }
+            });
+
+            showFeedback(isCorrect, isCorrect ? 'Excellente réponse !' : `La bonne réponse était : « ${q.options[q.correctIndex]} »`, q.explanation);
+        }
+
+        // --- Gestion Texte à trous ---
+        function selectWordFromBank(wordIdx, wordText) {
+            if (gameState.answered) return;
+            const emptySlotIndex = gameState.fillUserSlots.findIndex(val => val === null);
+            if (emptySlotIndex === -1) return; // Tous les trous sont remplis
+
+            gameState.fillUserSlots[emptySlotIndex] = { wordIdx, wordText };
+
+            // Mettre à jour le trou visuellement
+            const slotEl = document.getElementById(`slot-${emptySlotIndex}`);
+            slotEl.textContent = wordText;
+            slotEl.classList.add('filled');
+
+            // Griser le mot dans la banque
+            const bankBtn = document.getElementById(`bank-word-${wordIdx}`);
+            bankBtn.disabled = true;
+            bankBtn.classList.add('opacity-30', 'cursor-not-allowed');
+
+            checkFillReady();
+        }
+
+        function clearFillSlot(slotIndex) {
+            if (gameState.answered) return;
+            const entry = gameState.fillUserSlots[slotIndex];
+            if (!entry) return;
+
+            // Réactiver le mot dans la banque
+            const bankBtn = document.getElementById(`bank-word-${entry.wordIdx}`);
+            if (bankBtn) {
+                bankBtn.disabled = false;
+                bankBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+
+            gameState.fillUserSlots[slotIndex] = null;
+            const slotEl = document.getElementById(`slot-${slotIndex}`);
+            slotEl.textContent = '...';
+            slotEl.classList.remove('filled');
+
+            checkFillReady();
+        }
+
+        function checkFillReady() {
+            const allFilled = gameState.fillUserSlots.every(val => val !== null);
+            const btn = document.getElementById('btn-validate-fill');
+            if (btn) {
+                btn.disabled = !allFilled;
+                if (allFilled) {
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function validateFillExercise() {
+            if (gameState.answered) return;
+            gameState.answered = true;
+
+            const q = QUESTIONS[gameState.currentIndex];
+            let allCorrect = true;
+            const userWords = [];
+
+            q.blanks.forEach((expected, i) => {
+                const slotEl = document.getElementById(`slot-${i}`);
+                const userWord = gameState.fillUserSlots[i].wordText;
+                userWords.push(userWord);
+
+                if (userWord === expected) {
+                    slotEl.classList.add('correct');
+                } else {
+                    allCorrect = false;
+                    slotEl.classList.add('wrong');
+                    slotEl.textContent = `${userWord} (➔ ${expected})`;
+                }
+            });
+
+            document.getElementById('btn-validate-fill').classList.add('hidden');
+
+            if (allCorrect) {
+                gameState.score++;
+                updateScoreDisplay();
+            }
+
+            gameState.history.push({
+                questionId: q.id,
+                questionText: q.question,
+                userAnswer: userWords.join(', '),
+                correctAnswer: q.blanks.join(', '),
+                isCorrect: allCorrect
+            });
+
+            showFeedback(
+                allCorrect,
+                allCorrect ? 'Parfait ! Tous les mots sont à la bonne place.' : 'Certains mots n\'étaient pas au bon endroit (regarde la correction en vert).',
+                q.explanation
+            );
+        }
+
+        // --- Gestion Classement Rotation vs Révolution ---
+        function selectClassifyChoice(rowIdx, choice) {
+            if (gameState.answered) return;
+            gameState.classifyUserAnswers[rowIdx] = choice;
+
+            const btnRot = document.getElementById(`cls-btn-${rowIdx}-rotation`);
+            const btnRev = document.getElementById(`cls-btn-${rowIdx}-revolution`);
+
+            // Reset styles
+            btnRot.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-amber-500 transition cursor-pointer';
+            btnRev.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-600 transition cursor-pointer';
+
+            if (choice === 'rotation') {
+                btnRot.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-amber-600 bg-amber-500 text-white shadow-xs transition cursor-pointer';
+            } else {
+                btnRev.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-emerald-700 bg-emerald-600 text-white shadow-xs transition cursor-pointer';
+            }
+
+            const allDone = gameState.classifyUserAnswers.every(c => c !== null);
+            const valBtn = document.getElementById('btn-validate-classify');
+            valBtn.disabled = !allDone;
+            if (allDone) {
+                valBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function validateClassifyExercise() {
+            if (gameState.answered) return;
+            gameState.answered = true;
+
+            const q = QUESTIONS[gameState.currentIndex];
+            let allCorrect = true;
+            const summaryUser = [];
+
+            q.items.forEach((item, idx) => {
+                const userChoice = gameState.classifyUserAnswers[idx];
+                const row = document.getElementById(`classify-row-${idx}`);
+                document.getElementById(`cls-btn-${idx}-rotation`).disabled = true;
+                document.getElementById(`cls-btn-${idx}-revolution`).disabled = true;
+
+                summaryUser.push(userChoice === 'rotation' ? 'Rotation' : 'Révolution');
+
+                if (userChoice === item.answer) {
+                    row.classList.remove('bg-slate-50', 'border-slate-200');
+                    row.classList.add('bg-emerald-50', 'border-emerald-400');
+                } else {
+                    allCorrect = false;
+                    row.classList.remove('bg-slate-50', 'border-slate-200');
+                    row.classList.add('bg-red-50', 'border-red-400');
+                }
+            });
+
+            document.getElementById('btn-validate-classify').classList.add('hidden');
+
+            if (allCorrect) {
+                gameState.score++;
+                updateScoreDisplay();
+            }
+
+            gameState.history.push({
+                questionId: q.id,
+                questionText: q.question,
+                userAnswer: summaryUser.join(' / '),
+                correctAnswer: q.items.map(i => i.answer === 'rotation' ? 'Rotation' : 'Révolution').join(' / '),
+                isCorrect: allCorrect
+            });
+
+            showFeedback(
+                allCorrect,
+                allCorrect ? 'Bravo ! Tu distingues parfaitement la rotation et la révolution.' : 'Attention, il y a une confusion sur les lignes en rouge.',
+                q.explanation
+            );
+        }
+
+        // --- Affichage du feedback pédagogique ---
+        function showFeedback(isCorrect, titleText, explanationText) {
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+            const btnNext = document.getElementById('btn-next');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-amber-50', 'border-amber-300', 'text-amber-950');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+                feedbackIcon.textContent = '🎉';
+            } else {
+                feedbackBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                feedbackIcon.textContent = '💡';
+            }
+
+            feedbackTitle.textContent = titleText;
+            feedbackExp.textContent = explanationText;
+
+            if (gameState.currentIndex === QUESTIONS.length - 1) {
+                btnNext.innerHTML = `<span>Voir mon bilan final</span> <span>🏆</span>`;
+            } else {
+                btnNext.innerHTML = `<span>Défi suivant</span> <span>➔</span>`;
+            }
+
+            feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function nextQuestion() {
+            if (gameState.currentIndex < QUESTIONS.length - 1) {
+                gameState.currentIndex++;
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        // =========================================================================
+        // BILAN DE FIN DE PARTIE & SAUVEGARDE
+        // =========================================================================
+        function getAstronomerBadge(percent) {
+            if (percent >= 85) {
+                return {
+                    icon: '🏆',
+                    title: 'Grand Maître de l’Espace',
+                    message: 'Extraordinaire ! Tu maîtrises parfaitement les mouvements de la Terre, la rotation et la révolution. Tu es fin prêt(e) pour ton évaluation !'
+                };
+            } else if (percent >= 60) {
+                return {
+                    icon: '🔭',
+                    title: 'Astronome Confirmé',
+                    message: 'Très beau parcours ! Tu as compris l’essentiel. Relis tes petites erreurs ci-dessous pour décrocher le titre de Grand Maître.'
+                };
+            } else {
+                return {
+                    icon: '🛰️',
+                    title: 'Apprenti Explorateur',
+                    message: 'Bon début dans l’espace ! Ouvre la Carte mentale / Mémo pour revoir la différence entre rotation et révolution, puis retente ta chance.'
+                };
+            }
+        }
+
+        function finishGame() {
+            gameState.isActive = false;
+            updateMemoBadges();
+
+            const total = QUESTIONS.length;
+            const score = gameState.score;
+            const percent = Math.round((score / total) * 100);
+            const scoreOn20 = ((score / total) * 20).toFixed(1).replace('.0', '');
+            const badge = getAstronomerBadge(percent);
+            const memoOpens = gameState.memoOpens;
+
+            // Enregistrement dans localStorage
+            saveResultToStorage({
+                id: Date.now(),
+                name: currentStudent.name,
+                studentClass: currentStudent.studentClass,
+                date: new Date().toLocaleString('fr-BE', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                }),
+                score: score,
+                total: total,
+                percent: percent,
+                scoreOn20: scoreOn20,
+                memoOpens: memoOpens,
+                badgeTitle: badge.title,
+                history: gameState.history
+            });
+
+            // Mise à jour de l'écran de fin
+            document.getElementById('end-student-name').textContent = currentStudent.name;
+            document.getElementById('end-badge-icon').textContent = badge.icon;
+            document.getElementById('end-badge-title').textContent = badge.title;
+            document.getElementById('end-score-fraction').textContent = `${score} / ${total}`;
+            document.getElementById('end-score-percent').textContent = `${percent} %`;
+            document.getElementById('end-score-twenty').textContent = `${scoreOn20} / 20`;
+            document.getElementById('end-memo-count').textContent = memoOpens === 0 ? '0 (Autonome)' : `${memoOpens} fois`;
+            document.getElementById('end-encouragement').textContent = badge.message;
+
+            // Liste des réponses
+            const reviewList = document.getElementById('end-review-list');
+            reviewList.innerHTML = '';
+
+            gameState.history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-xl border text-sm ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-red-50/80 border-red-200'}`;
+                div.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-base shrink-0">${item.isCorrect ? '✅' : '❌'}</span>
+                        <div>
+                            <p class="font-bold text-slate-800">${index + 1}. ${escapeHtml(item.questionText)}</p>
+                            <p class="text-xs mt-1 ${item.isCorrect ? 'text-emerald-800' : 'text-red-800'}">
+                                Ta réponse : <strong>${escapeHtml(item.userAnswer)}</strong>
+                                ${!item.isCorrect ? ` • Attendu : <strong class="text-emerald-800 underline">${escapeHtml(item.correctAnswer)}</strong>` : ''}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                reviewList.appendChild(div);
+            });
+
+            showScreen('screen-end');
+        }
+
+        function replaySameStudent() {
+            gameState = {
+                isActive: true,
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                memoOpens: 0,
+                history: [],
+                fillUserSlots: [],
+                classifyUserAnswers: []
+            };
+            updateScoreDisplay();
+            updateMemoBadges();
+            showScreen('screen-game');
+            renderQuestion();
+        }
+
+        function nextStudent() {
+            gameState.isActive = false;
+            updateMemoBadges();
+            document.getElementById('student-name').value = '';
+            showScreen('screen-welcome');
+            document.getElementById('student-name').focus();
+        }
+
+        // =========================================================================
+        // ESPACE ENSEIGNANT (LOCALSTORAGE, FILTRE, DÉTAIL, EXPORT CSV)
+        // =========================================================================
+        function getSavedResults() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveResultToStorage(record) {
+            try {
+                const results = getSavedResults();
+                results.unshift(record);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+            } catch (e) {
+                console.error("Erreur sauvegarde localStorage", e);
+            }
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('teacher-pin-input').focus(), 100);
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        function verifyTeacherPin() {
+            const entered = document.getElementById('teacher-pin-input').value.trim();
+            if (entered === TEACHER_PIN) {
+                closeTeacherModal();
+                openTeacherDashboard();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function openTeacherDashboard() {
+            document.getElementById('reset-confirm-box').classList.add('hidden');
+            document.getElementById('student-detail-panel').classList.add('hidden');
+            renderTeacherTable();
+            showScreen('screen-teacher');
+        }
+
+        function closeTeacherDashboard() {
+            if (gameState.isActive) {
+                showScreen('screen-game');
+            } else {
+                showScreen('screen-welcome');
+            }
+        }
+
+        function renderTeacherTable() {
+            const allResults = getSavedResults();
+            const filterClass = document.getElementById('filter-class').value;
+            const filtered = filterClass === 'ALL'
+                ? allResults
+                : allResults.filter(r => r.studentClass === filterClass);
+
+            document.getElementById('stat-count').textContent = filtered.length;
+
+            if (filtered.length > 0) {
+                const sumOn20 = filtered.reduce((acc, r) => acc + parseFloat(r.scoreOn20), 0);
+                const avgOn20 = (sumOn20 / filtered.length).toFixed(1).replace('.0', '');
+                const passedCount = filtered.filter(r => r.percent >= 50).length;
+                const successRate = Math.round((passedCount / filtered.length) * 100);
+                const sumMemo = filtered.reduce((acc, r) => acc + (r.memoOpens || 0), 0);
+                const avgMemo = (sumMemo / filtered.length).toFixed(1).replace('.0', '');
+
+                document.getElementById('stat-avg').textContent = `${avgOn20} / 20`;
+                document.getElementById('stat-success-rate').textContent = `${successRate} %`;
+                document.getElementById('stat-memo-avg').textContent = `${avgMemo} fois`;
+            } else {
+                document.getElementById('stat-avg').textContent = `- / 20`;
+                document.getElementById('stat-success-rate').textContent = `- %`;
+                document.getElementById('stat-memo-avg').textContent = `-`;
+            }
+
+            const tbody = document.getElementById('teacher-table-body');
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 px-4 text-center text-slate-400 font-semibold">
+                            Aucun résultat enregistré pour cette sélection.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(record => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-sky-50/50 transition';
+
+                const scoreColor = record.percent >= 70
+                    ? 'text-emerald-700 bg-emerald-100'
+                    : (record.percent >= 50 ? 'text-amber-800 bg-amber-100' : 'text-red-700 bg-red-100');
+
+                const opens = record.memoOpens || 0;
+                const memoHtml = opens === 0
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">🌟 Autonome (0)</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">🧠 ${opens} fois</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(record.name)}</td>
+                    <td class="py-3 px-4">
+                        <span class="bg-slate-200 text-slate-700 text-xs font-bold px-2 py-0.5 rounded-md">${escapeHtml(record.studentClass)}</span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(record.date)}</td>
+                    <td class="py-3 px-4 font-bold">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${scoreColor}">
+                            ${record.score}/${record.total} (${record.percent}%)
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-extrabold text-slate-700">${record.scoreOn20}/20</td>
+                    <td class="py-3 px-4">${memoHtml}</td>
+                    <td class="py-3 px-4 text-right">
+                        <button type="button" onclick="showStudentDetails(${record.id})" class="text-xs font-bold text-sky-700 hover:text-sky-900 underline cursor-pointer">
+                            Détail
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function showStudentDetails(recordId) {
+            const allResults = getSavedResults();
+            const record = allResults.find(r => r.id === recordId);
+            if (!record || !record.history) return;
+
+            const panel = document.getElementById('student-detail-panel');
+            const title = document.getElementById('detail-panel-title');
+            const content = document.getElementById('detail-panel-content');
+            const opens = record.memoOpens || 0;
+
+            title.textContent = `Détail de ${record.name} (${record.studentClass}) — ${record.score}/${record.total} • Mémo consulté ${opens} fois`;
+            content.innerHTML = '';
+
+            record.history.forEach((h, i) => {
+                const item = document.createElement('div');
+                item.className = `p-2.5 rounded-xl border ${h.isCorrect ? 'bg-white border-emerald-200' : 'bg-red-50 border-red-200'}`;
+                item.innerHTML = `
+                    <span class="font-bold">${h.isCorrect ? '✅' : '❌'} Défi ${i + 1} :</span> ${escapeHtml(h.userAnswer)}
+                    ${!h.isCorrect ? `<span class="block text-emerald-700 font-semibold mt-0.5">Attendu : ${escapeHtml(h.correctAnswer)}</span>` : ''}
+                `;
+                content.appendChild(item);
+            });
+
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function askResetConfirmation() {
+            document.getElementById('reset-confirm-box').classList.remove('hidden');
+        }
+
+        function cancelReset() {
+            document.getElementById('reset-confirm-box').classList.add('hidden');
+        }
+
+        function confirmResetResults() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById('reset-confirm-box').classList.add('hidden');
+            document.getElementById('student-detail-panel').classList.add('hidden');
+            renderTeacherTable();
+        }
+
+        function exportResultsCSV() {
+            const results = getSavedResults();
+            if (results.length === 0) return;
+
+            const headers = ['Prénom', 'Classe', 'Date et Heure', 'Score (/15)', 'Pourcentage (%)', 'Note (/20)', 'Consultations Mémo', 'Badge'];
+            const rows = results.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.studentClass}"`,
+                `"${r.date}"`,
+                r.score,
+                r.percent,
+                `"${r.scoreOn20}"`,
+                r.memoOpens || 0,
+                `"${r.badgeTitle}"`
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(e => e.join(';'))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `Resultats_Terre_Mouvements_P5P6_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
